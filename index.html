@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Računalne igre, VR i Metaverse</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #fff;
+      color: #222;
+      font-size: 15px;
+      line-height: 1.8;
+    }
+
+    
+    nav {
+      background: #1e3a5f;
+      padding: 14px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    nav .logo { color: #fff; font-weight: 600; font-size: 0.9rem; }
+
+    nav ul { list-style: none; display: flex; gap: 24px; }
+    nav ul a { color: #aac4e0; text-decoration: none; font-size: 0.82rem; }
+    nav ul a:hover { color: #fff; }
+
+    
+    .hero {
+      background: #1e3a5f;
+      color: #fff;
+      text-align: center;
+      padding: 60px 24px 50px;
+      border-bottom: 4px solid #2d6a9f;
+    }
+
+    .hero h1 { font-size: 2rem; font-weight: 700; margin-bottom: 10px; }
+    .hero h1 span { color: #7ec8e3; }
+    .hero p { color: #b0c9df; font-size: 0.9rem; }
+
+    
+    main { max-width: 860px; margin: 0 auto; padding: 0 32px; }
+
+    section {
+      padding: 50px 0;
+      border-bottom: 1px solid #e5e5e5;
+    }
+
+    section:last-child { border-bottom: none; }
+
+    .label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #2d6a9f;
+      margin-bottom: 4px;
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #1e3a5f;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #dbe8f5;
+    }
+
+    h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #1e3a5f;
+      margin: 24px 0 8px;
+    }
+
+    p { color: #444; margin-bottom: 12px; }
+    p:last-child { margin-bottom: 0; }
+
+    ul, ol { padding-left: 22px; color: #444; }
+    ul li, ol li { margin-bottom: 6px; }
+
+    
+    .povijest { border-left: 2px solid #ccdcee; padding-left: 24px; }
+    .p-item { position: relative; margin-bottom: 28px; }
+    .p-item:last-child { margin-bottom: 0; }
+
+    .p-dot {
+      position: absolute;
+      left: -31px; top: 6px;
+      width: 11px; height: 11px;
+      background: #2d6a9f;
+      border-radius: 50%;
+      border: 2px solid #fff;
+    }
+
+    .p-era {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: #2d6a9f;
+      margin-bottom: 5px;
+    }
+
+    .p-text {
+      background: #f6f9fc;
+      border-radius: 6px;
+      padding: 14px 18px;
+      color: #444;
+      font-size: 0.93rem;
+    }
+
+    .dvije-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 600px) { .dvije-col { grid-template-columns: 1fr; } }
+
+    .col-box {
+      background: #f6f9fc;
+      border-radius: 6px;
+      padding: 20px;
+      border-top: 3px solid #ccc;
+    }
+
+    .col-box.zelena { border-top-color: #4caf50; }
+    .col-box.crvena   { border-top-color: #e53935; }
+
+    .col-box h3 { margin-top: 0; font-size: 0.95rem; }
+    .col-box.zelena h3 { color: #2e7d32; }
+    .col-box.crvena h3   { color: #b71c1c; }
+
+   
+    .genre-list { display: flex; flex-direction: column; gap: 10px; }
+
+    .genre-row {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      padding: 12px 16px;
+      background: #f6f9fc;
+      border-radius: 6px;
+      border-left: 3px solid #2d6a9f;
+    }
+
+    .genre-num { font-weight: 700; color: #2d6a9f; min-width: 28px; font-size: 0.9rem; }
+    .genre-info { flex: 1; }
+    .genre-name { font-weight: 600; color: #1e3a5f; font-size: 0.93rem; }
+    .genre-ex { font-size: 0.82rem; color: #777; font-style: italic; }
+
+    
+    .app-lista { display: flex; flex-direction: column; gap: 10px; }
+
+    .app-red {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      padding: 12px 16px;
+      background: #f6f9fc;
+      border-radius: 6px;
+      border-left: 3px solid #7c3aed;
+    }
+
+    .app-num { font-weight: 700; color: #7c3aed; min-width: 22px; font-size: 0.85rem; }
+    .app-info strong { display: block; font-size: 0.9rem; color: #1e3a5f; margin-bottom: 2px; }
+    .app-info p { font-size: 0.88rem; margin: 0; }
+
+    
+    footer {
+      background: #1e3a5f;
+      color: #aac4e0;
+      padding: 40px 40px 28px;
+    }
+
+    .footer-inner { max-width: 860px; margin: 0 auto; }
+
+    .footer-izradili {
+      color: #fff;
+      font-size: 0.9rem;
+      margin-bottom: 24px;
+    }
+
+    .footer-izradili span { color: #7ec8e3; font-weight: 600; }
+
+    .footer-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 560px) { .footer-cols { grid-template-columns: 1fr; } }
+
+    .footer-col h4 {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #7ec8e3;
+      margin-bottom: 10px;
+    }
+
+    .footer-col ul { list-style: none; padding: 0; }
+    .footer-col ul li { margin-bottom: 6px; }
+    .footer-col ul li a { color: #8aafc7; text-decoration: none; font-size: 0.84rem; word-break: break-all; }
+    .footer-col ul li a:hover { color: #fff; }
+
+    .footer-copy {
+      text-align: center;
+      font-size: 0.78rem;
+      color: #456070;
+      border-top: 1px solid #2a4f70;
+      padding-top: 18px;
+    }
+
+    @media (max-width: 700px) {
+      nav ul { display: none; }
+      nav { padding: 12px 20px; }
+      main { padding: 0 16px; }
+      .hero h1 { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">🎮 Računalne igre, VR &amp; Metaverse</div>
+  <ul>
+    <li><a href="#igre">Računalne igre</a></li>
+    <li><a href="#povijest">Povijest igara</a></li>
+    <li><a href="#vrste">Vrste igara</a></li>
+    <li><a href="#ucinci">Učinci</a></li>
+    <li><a href="#vr">VR</a></li>
+    <li><a href="#metaverse">Metaverse</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <h1>Računalne igre, <span>VR i Metaverse</span></h1>
+ 
+</div>
+
+<main>
+
+  
+  <section id="igre">
+    <div class="label">Uvod</div>
+    <h2>Što su računalne igre?</h2>
+
+    <p>Računalne igre su oblik digitalne zabave koji koristi računalnu tehnologiju za stvaranje interaktivnih iskustava.</p>
+    <p><strong>Osnovne značajke računalnih igara:</strong></p>
+    <ul>
+      <li>Interaktivnost — igrač aktivno sudjeluje</li>
+      <li>Pravila i ciljevi</li>
+      <li>Vizualni i zvučni elementi</li>
+      <li>Sustavi nagrađivanja</li>
+    </ul>
+
+    <img src="https://www.bug.hr/img/kinezi-tvrde-da-su-zabranama-rijesili-problem-djecje-ovisnosti-o-videoigrama_flICO5.jpg" alt="opis slike" style="width:100%; border-radius:6px; margin:20px 0;">
+  </section>
+
+  
+  <section id="povijest">
+    <div class="label">Kronologija</div>
+    <h2>Povijest računalnih igara</h2>
+
+    <p>Od sredinom 20. stoljeća do današnje globalne industrije vrijedne milijarde dolara, računalne igre prošle su dug put, oblikujući pritom kulturu, zabavu i čak obrazovanje.</p>
+
+    <div class="povijest">
+
+      <div class="p-item">
+        <div class="p-dot"></div>
+        <div class="p-era">Početci — 1950-e i 1960-e</div>
+        <div class="p-text">
+          Prve računalne igre nastale su 1950-ih i 1960-ih godina, u vrijeme kada su računala bila velika, skupa i dostupna samo znanstvenicima i istraživačima. Jedna od najranijih poznatih igara bila je <strong>"Tennis for Two"</strong> iz 1958. godine, jednostavna simulacija tenisa prikazana na osciloskopu. Ubrzo nakon toga pojavila se i igra <strong>"Spacewar!"</strong> (1962.), koja se smatra jednom od prvih pravih digitalnih igara i postavila temelje za budući razvoj industrije.
+        </div>
+      </div>
+
+      <div class="p-item">
+        <div class="p-dot"></div>
+        <div class="p-era">Arkadne igre — 1970-e</div>
+        <div class="p-text">
+          Sedamdesete godine 20. stoljeća obilježene su pojavom arkadnih igara i prvih kućnih konzola. Igra <strong>"Pong"</strong> postala je veliki hit i simbol početka komercijalne industrije videoigara. U tom razdoblju igre su bile jednostavne, ali iznimno popularne, a igraonice su postale mjesta okupljanja mladih. Razvoj tehnologije omogućio je stvaranje sve složenijih igara, dok su kućne konzole približile igre široj publici.
+        </div>
+      </div>
+
+      <div class="p-item">
+        <div class="p-dot"></div>
+        <div class="p-era">Procvat i kriza — 1980-e</div>
+        <div class="p-text">
+          Osamdesete godine donijele su procvat industrije, ali i prvu veliku krizu 1983. godine, uzrokovanu prezasićenošću tržišta i padom kvalitete igara. Ipak, industrija se brzo oporavila zahvaljujući novim inovacijama i dolasku japanskih kompanija koje su podigle standarde kvalitete.
+        </div>
+      </div>
+
+      <div class="p-item">
+        <div class="p-dot"></div>
+        <div class="p-era">Revolucija — 1990-e</div>
+        <div class="p-text">
+          Devedesete godine predstavljaju revoluciju u svijetu računalnih igara. Razvoj osobnih računala i napredak grafike omogućili su stvaranje trodimenzionalnih igara i kompleksnijih svjetova. Igre postaju narativno bogatije, a žanrovi se šire i razvijaju. Internet također počinje igrati važnu ulogu, omogućujući igračima da se povezuju i natječu s drugima diljem svijeta.
+        </div>
+      </div>
+
+      <div class="p-item">
+        <div class="p-dot"></div>
+        <div class="p-era">Moderna era — 21. stoljeće</div>
+        <div class="p-text">
+          U 21. stoljeću računalne igre postaju jedan od najvažnijih oblika zabave. Razvoj tehnologija poput virtualne stvarnosti, umjetne inteligencije i online platformi dodatno je unaprijedio iskustvo igranja. Igre više nisu samo oblik zabave, već i sredstvo komunikacije, edukacije i umjetničkog izražavanja. E-sportovi postaju globalni fenomen, a profesionalni igrači stječu status zvijezda.
+        </div>
+      </div>
+
+      <div class="p-item">
+        <div class="p-dot"></div>
+        <div class="p-era">Zaključak</div>
+        <div class="p-text">
+          Povijest računalnih igara odražava stalnu težnju čovjeka za inovacijom i zabavom. Od jednostavnih eksperimenata do složenih virtualnih svjetova, igre su postale neizostavan dio moderne kulture. Njihov razvoj i dalje traje, a budućnost obećava još uzbudljivije i naprednije oblike interaktivnog iskustva.
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  
+  <section id="vrste">
+    <div class="label">Vrste</div>
+    <h2>Vrste računalnih igara</h2>
+
+    <img src="https://i1.wp.com/invisioncommunity.co.uk/wp-content/uploads/2019/05/fYqcwSa.jpg?fit=1600%2C982&ssl=1" alt="opis slike" style="width:100%; border-radius:6px; margin:20px 0;">
+
+    <div class="genre-list">
+      <div class="genre-row"><span class="genre-num">1.</span><div class="genre-info"><div class="genre-name">Akcijske igre</div><div>Naglasak je na brzoj reakciji, borbi i koordinaciji.</div><div class="genre-ex">Primjeri: Doom, Call of Duty</div></div></div>
+      <div class="genre-row"><span class="genre-num">2.</span><div class="genre-info"><div class="genre-name">Avanturističke igre</div><div>Usmjerene su na priču, istraživanje i rješavanje zagonetki.</div><div class="genre-ex">Primjeri: The Legend of Zelda, Monkey Island, Life is Strange</div></div></div>
+      <div class="genre-row"><span class="genre-num">3.</span><div class="genre-info"><div class="genre-name">RPG (igre uloga)</div><div>Igrač preuzima ulogu lika koji se razvija kroz igru — vještine, oprema, priča.</div><div class="genre-ex">Primjeri: The Witcher 3, Skyrim, Final Fantasy</div></div></div>
+      <div class="genre-row"><span class="genre-num">4.</span><div class="genre-info"><div class="genre-name">Strategije</div><div>Zahtijevaju planiranje i upravljanje resursima ili vojskom.</div><div class="genre-ex">Primjeri: Age of Empires, StarCraft, Civilization</div></div></div>
+      <div class="genre-row"><span class="genre-num">5.</span><div class="genre-info"><div class="genre-name">Sportske igre</div><div>Simuliraju stvarne sportove.</div><div class="genre-ex">Primjeri: FIFA, NBA 2K, Pro Evolution Soccer</div></div></div>
+      <div class="genre-row"><span class="genre-num">6.</span><div class="genre-info"><div class="genre-name">Simulacije</div><div>Oponašaju stvarne aktivnosti ili sustave.</div><div class="genre-ex">Primjeri: The Sims, Microsoft Flight Simulator, SimCity</div></div></div>
+      <div class="genre-row"><span class="genre-num">7.</span><div class="genre-info"><div class="genre-name">Utrke (Racing igre)</div><div>Temelje se na vožnji i natjecanju u brzini.</div><div class="genre-ex">Primjeri: Need for Speed, Gran Turismo, Forza Horizon</div></div></div>
+      <div class="genre-row"><span class="genre-num">8.</span><div class="genre-info"><div class="genre-name">Puzzle igre</div><div>Fokusirane na logiku i rješavanje problema.</div><div class="genre-ex">Primjeri: Tetris, Portal, Candy Crush</div></div></div>
+      <div class="genre-row"><span class="genre-num">9.</span><div class="genre-info"><div class="genre-name">Horor igre</div><div>Cilj im je izazvati strah i napetost.</div><div class="genre-ex">Primjeri: Resident Evil, Silent Hill, Outlast</div></div></div>
+      <div class="genre-row"><span class="genre-num">10.</span><div class="genre-info"><div class="genre-name">Online Multiplayer igre</div><div>Igraju se s drugim igračima putem interneta.</div><div class="genre-ex">Primjeri: League of Legends, World of Warcraft, Counter-Strike</div></div></div>
+    </div>
+  </section>
+
+  
+  <section id="ucinci">
+    <div class="label">Analiza</div>
+    <h2>Pozitivni i negativni učinci</h2>
+
+    <div class="dvije-col">
+      <div class="col-box zelena">
+        <h3>✅ Pozitivni učinci</h3>
+        <p>Računalne igre mogu poticati razvoj kognitivnih sposobnosti. Igrači često poboljšavaju pažnju, koncentraciju, brzinu donošenja odluka i sposobnost rješavanja problema. Primjerice, strategijske igre razvijaju planiranje i logičko razmišljanje, dok akcijske igre poboljšavaju koordinaciju ruka–oko i reflekse.</p>
+        <p>Osim toga, igre mogu imati i edukativnu vrijednost. Mnoge igre pomažu u učenju jezika, matematike ili povijesti kroz interaktivan pristup.</p>
+        <p>Također, mogu poticati kreativnost.</p>
+      </div>
+      <div class="col-box crvena">
+        <h3>⚠️ Negativni učinci</h3>
+        <p>S druge strane, pretjerano igranje može dovesti do ovisnosti, što može negativno utjecati na svakodnevni život, školu ili posao.</p>
+        <p>Nedostatak fizičke aktivnosti povezan s dugotrajnim sjedenjem može uzrokovati zdravstvene probleme poput pretilosti, bolova u leđima i problema s vidom.</p>
+        <p>Također, nasilne igre mogu kod nekih pojedinaca povećati agresivno ponašanje ili smanjiti osjetljivost na nasilje, a pretjerano igranje može dovesti i do socijalne izolacije, osobito ako zamjenjuje stvarne društvene kontakte.</p>
+      </div>
+    </div>
+  </section>
+
+  
+  <section id="vr">
+    <div class="label">VR</div>
+    <h2>Virtualna stvarnost (VR)</h2>
+
+    <p><strong>Virtualna stvarnost (VR)</strong> je tehnologija koja korisniku omogućuje uranjanje u računalno generirani 3D svijet pomoću posebne opreme poput VR naočala.</p>
+    <p><strong>Kako funkcionira?</strong> Korisnik nosi uređaje poput Oculus Quest 2 koji prate pokrete glave i tijela te stvaraju osjećaj prisutnosti u virtualnom prostoru.</p>
+
+    <img src="https://cdn.prod.website-files.com/661ec2862a38adc8fd0508b9/66637d43dca9d97030be971c_Title%3DVR%20training%20benefits%20your%20organization%20can%20take%20advantage%20of.webp" alt="opis slike" style="width:100%; border-radius:6px; margin:20px 0;">
+
+    <h3>VR se primjenjuje u:</h3>
+
+    <div class="app-lista">
+      <div class="app-red"><span class="app-num">1.</span><div class="app-info"><strong>🎮 Zabava i videoigre</strong><p>VR je najpoznatiji po igrama, gdje igrač uranja u virtualni svijet. Platforme poput PlayStation VR i Meta Quest 3 omogućuju realistično iskustvo igranja.</p></div></div>
+      <div class="app-red"><span class="app-num">2.</span><div class="app-info"><strong>📚 Obrazovanje</strong><p>VR se koristi za interaktivno učenje — učenici mogu "posjetiti" povijesne lokacije, istraživati svemir ili učiti anatomiju kroz 3D prikaze.</p></div></div>
+      <div class="app-red"><span class="app-num">3.</span><div class="app-info"><strong>🏥 Medicina</strong><p>U medicini VR služi za obuku kirurga, simulacije operacija i terapiju pacijenata (npr. liječenje fobija ili PTSP-a) i za rehabilitaciju.</p></div></div>
+      <div class="app-red"><span class="app-num">4.</span><div class="app-info"><strong>🏛️ Arhitektura i dizajn</strong><p>Arhitekti koriste VR kako bi klijentima prikazali projekte prije gradnje. Moguće je "prošetati" virtualnom kućom i uočiti promjene prije realizacije.</p></div></div>
+      <div class="app-red"><span class="app-num">5.</span><div class="app-info"><strong>✈️ Turizam</strong><p>VR omogućuje virtualna putovanja — korisnici mogu istraživati destinacije prije nego ih posjete ili doživjeti mjesta koja su inače nedostupna.</p></div></div>
+      <div class="app-red"><span class="app-num">6.</span><div class="app-info"><strong>🏭 Industrija i obuka zaposlenika</strong><p>Tvrtke koriste VR za trening radnika u sigurnim uvjetima, primjerice za rad s opasnim strojevima ili u kriznim situacijama.</p></div></div>
+      <div class="app-red"><span class="app-num">7.</span><div class="app-info"><strong>🧠 Psihologija i terapija</strong><p>Osim liječenja fobija, VR se koristi za smanjenje stresa, anksioznosti i u terapijama mentalnog zdravlja kroz kontrolirane simulacije.</p></div></div>
+      <div class="app-red"><span class="app-num">8.</span><div class="app-info"><strong>🏃 Sport i fitness</strong><p>VR se koristi za trening sportaša i rekreaciju. Postoje aplikacije koje kombiniraju vježbanje i igru, čineći fizičku aktivnost zanimljivijom.</p></div></div>
+    </div>
+
+    <h3>Vrste virtualne stvarnosti</h3>
+
+    <p><strong>Potpuno imerzivni VR (Fully Immersive)</strong> — Koristi VR headsete poput Meta Quest 3 ili HTC Vive. Često uključuje kontrolere, senzore pokreta, pa čak i rukavice — potpuno blokira stvarni svijet i zamjenjuje ga virtualnim. Primjeri: Half-Life: Alyx, simulacije letenja, kirurški trening. Prednosti: najrealističnije iskustvo. Nedostaci: skupo, može izazvati mučninu, potrebno više prostora.</p>
+
+    <p><strong>Poluimerzivni VR (Semi-Immersive)</strong> — Koristi velike ekrane, projekcije ili više monitora, ponekad uključuje specijalizirane simulatore. Primjeri: simulatori vožnje ili letenja u školama, industrijski trening. Prednosti: manje nuspojava, jeftinije. Nedostaci: manje uranjanje nego u punom VR-u.</p>
+
+    <p><strong>Neimerzivni VR (Non-Immersive)</strong> — Koristi standardni ekran, tipkovnicu, miš ili gamepad. Nema osjećaja "fizičkog ulaska" u virtualni svijet. Primjeri: The Sims, 3D aplikacije na računalu. Prednosti: najjeftinije i najdostupnije. Nedostaci: najmanje realistično, slab osjećaj prisutnosti.</p>
+
+    <h3>Prednosti i nedostaci VR-a</h3>
+    <div class="dvije-col">
+      <div class="col-box zelena">
+        <h3>✅ Prednosti</h3>
+        <ul>
+          <li>Impresivno iskustvo uranjanja</li>
+          <li>Edukacija</li>
+          <li>Trening</li>
+          <li>Terapija i zdravlje</li>
+          <li>Zabava i gaming</li>
+          <li>Virtualni sastanci i rad na daljinu</li>
+        </ul>
+      </div>
+      <div class="col-box crvena">
+        <h3>⚠️ Nedostaci</h3>
+        <ul>
+          <li>Visoka cijena</li>
+          <li>Fizičke nuspojave (mučnina, vrtoglavica, zamor očiju)</li>
+          <li>Socijalna izolacija</li>
+          <li>Ograničeno vidno polje</li>
+          <li>Kratko trajanje baterije</li>
+          <li>Potreba za prostorom za kretanje</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  
+  <section id="metaverse">
+    <div class="label">Metaverse</div>
+    <h2>Što je Metaverse?</h2>
+
+    <p><strong>Metaverse</strong> je koncept digitalnog, virtualnog svijeta u kojem se ljudi mogu kretati, komunicirati, raditi i zabavljati putem interneta. Ideja je da to bude puno više od klasičnih web stranica ili društvenih mreža — umjesto da se samo gleda sadržaj, osoba je "unutra" prisutna kroz svoj avatar.</p>
+    <p>Jedan od razloga zašto se o metaversama puno govori je <strong>Meta Platforms (Facebook)</strong>, koji je 2021. promijenio ime kako bi naglasio fokus na razvoj ovakvih virtualnih svjetova. No, metaversum nije jedna aplikacija, nego širi ekosustav različitih platformi.</p>
+    <p>Metaverzum je još uvijek u razvoju — postoje tehnički izazovi (hardver, internet brzine), ali i društvena pitanja poput privatnosti, sigurnosti i ovisnosti o digitalnim svjetovima.</p>
+
+    <h3>Ključne karakteristike metaverzuma:</h3>
+    <ul>
+      <li>Virtualna stvarnost (VR) i proširena stvarnost (AR) za uranjajuće iskustvo</li>
+      <li>Avatar identiteti — digitalne verzije korisnika</li>
+      <li>Društvena interakcija — druženje, rad i događaji u realnom vremenu</li>
+      <li>Digitalna ekonomija — kupnja i prodaja virtualnih dobara</li>
+    </ul>
+
+    <img src="https://twinreality.in/wp-content/uploads/2022/09/Forkast-Opinion-Images-11-1260x710-1.png" alt="opis slike" style="width:100%; border-radius:6px; margin:20px 0;">
+
+    <h3>Primjeri platformi:</h3>
+    <ul>
+      <li><strong>Roblox</strong> — platforma gdje korisnici stvaraju i igraju igre unutar zajedničkog virtualnog prostora.</li>
+      <li><strong>Fortnite</strong> — osim igre, Fortnite održava koncerte i događaje.</li>
+      <li><strong>Second Life</strong> — jedan od ranijih pokušaja virtualnog svijeta s ekonomijom i društvom.</li>
+    </ul>
+
+    <h3>Budućnost metaverzuma</h3>
+    <p>U budućnosti bi metaverzum mogao promijeniti način na koji radimo (virtualni uredi), učimo (interaktivna edukacija) i zabavljamo se.</p>
+  </section>
+
+</main>
+
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-izradili">Izradili: <span>Lana Pucak &amp; Iman Opardija</span></div>
+    <div class="footer-cols">
+      <div class="footer-col">
+        <h4>Literatura</h4>
+        <ul>
+          <li><a href="https://hr.wikipedia.org/wiki/Videoigra" target="_blank">hr.wikipedia.org — Videoigra</a></li>
+          <li><a href="https://hkm.hr/vijesti/pozitivne-i-negativne-strane-videoigara/" target="_blank">hkm.hr — Pozitivne i negativne strane videoigara</a></li>
+          <li><a href="https://www.strivr.com/blog/8-vr-training-benefits" target="_blank">strivr.com — 8 VR Training Benefits</a></li>
+          <li><a href="https://www.bitstore.net/hr/blog/sto-je-metaverse-kako-funkcionira/" target="_blank">bitstore.net — Što je Metaverse?</a></li>
+          <li><a href="https://psihologis.com/virtualna-stvarnost-tipovi-primjena/" target="_blank">psihologis.com — VR: tipovi i primjene</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+  <h4>Slike</h4>
+  <ul>
+    <li><a href="https://www.bug.hr/img/kinezi-tvrde-da-su-zabranama-rijesili-problem-djecje-ovisnosti-o-videoigrama_flICO5.jpg" target="_blank">bug.hr - Računalne igre</a></li>
+    <li><a href="https://i1.wp.com/invisioncommunity.co.uk/wp-content/uploads/2019/05/fYqcwSa.jpg?fit=1600%2C982&ssl=1" target="_blank">invisioncommunity.co.uk - Vrste igara</a></li>
+    <li><a href="https://cdn.prod.website-files.com/661ec2862a38adc8fd0508b9/66637d43dca9d97030be971c_Title%3DVR%20training%20benefits%20your%20organization%20can%20take%20advantage%20of.webp" target="_blank">strivr.com - Virtualna stvarnost</a></li>
+    <li><a href="https://twinreality.in/wp-content/uploads/2022/09/Forkast-Opinion-Images-11-1260x710-1.png" target="_blank">twinreality.in - Metaverse</a></li>
+  </ul>
+</div>
+    </div>
+    
+  </div>
+</footer>
+
+</body>
+</html>
